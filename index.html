@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ragam Aksara Nusantara — Arsip & Translasi</title>
+
+<script src="https://unpkg.com/tesseract.js@v4.0.2/dist/tesseract.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="overlay">
+
+  <nav class="topnav" aria-label="navigasi">
+    <div class="nav-header">
+      <div class="logo">𝌆</div>
+      <div class="brand">
+        <h1>Ragam Aksara Nusantara</h1>
+        <p>Eksplorasi: Kawi, Jawa, Bali, Sunda, Batak, Lontara, Khmer, Thai, Burma, Jawi, Baybayin</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#scripts">Pengenalan Aksara</a>
+      <a href="#translator">Alat Translate</a>
+      <a href="#prasasti">Arsip Prasasti</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="center-title">
+      <h1>RAGAM AKSARA NUSANTARA</h1>
+    </section>
+
+    <section id="scripts" class="panel" aria-labelledby="scripts-title">
+      <h2 id="scripts-title">Pengenalan Aksara</h2>
+      <p class="sub">Klik "Lihat" pada salah satu kartu untuk membaca penjelasan lebih lengkap.</p>
+
+      <div id="scriptGrid" class="script-grid">
+        <div class="script-card" aria-labelledby="s-kawi">
+          <img src="kawi.jpg" alt="Kawi">
+          <div class="script-info">
+            <h3 id="s-kawi">Kawi</h3>
+            <div class="small">Aksara Kawi (Prasasti Kuno)</div>
+            <div style="margin-top:8px">Kawi adalah istilah untuk aksara-naskah kuno di Nusantara yang berkembang dari aksara India (Brahmi).</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="kawi" onclick="openScriptDetail('kawi')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-jawa">
+          <img src="FOTO/caraka.jpg" alt="Aksara Jawa (Carakan)">
+          <div class="script-info">
+            <h3 id="s-jawa">Aksara Jawa (Carakan)</h3>
+            <div class="small">Hanacaraka</div>
+            <div style="margin-top:8px">Aksara tradisional Jawa untuk bahasa Jawa dan naskah klasik.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="jawa" onclick="openScriptDetail('jawa')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-bali">
+          <img src="FOTO/bali.jpg" alt="Aksara Bali">
+          <div class="script-info">
+            <h3 id="s-bali">Aksara Bali</h3>
+            <div class="small">Bali</div>
+            <div style="margin-top:8px">Aksara Bali digunakan untuk lontar dan teks keagamaan Hindu-Bali.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="bali" onclick="openScriptDetail('bali')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-sunda">
+          <img src="FOTO/sunda.jpeg" alt="Aksara Sunda">
+          <div class="script-info">
+            <h3 id="s-sunda">Aksara Sunda</h3>
+            <div class="small">Aksara Sunda</div>
+            <div style="margin-top:8px">Aksara tradisi Sunda, modern & klasik.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="sunda" onclick="openScriptDetail('sunda')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-batak">
+          <img src="FOTO/batak.png" alt="Aksara Batak">
+          <div class="script-info">
+            <h3 id="s-batak">Aksara Batak</h3>
+            <div class="small">Batak</div>
+            <div style="margin-top:8px">Aksara Batak dipakai di Sumatra Utara untuk bahasa Batak.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="batak" onclick="openScriptDetail('batak')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-lontara">
+          <img src="FOTO/lontara.jpg" alt="Lontara (Bugis/Makassar)">
+          <div class="script-info">
+            <h3 id="s-lontara">Lontara (Bugis/Makassar)</h3>
+            <div class="small">Lontara</div>
+            <div style="margin-top:8px">Aksara Lontara tradisional Bugis-Makassar.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="lontara" onclick="openScriptDetail('lontara')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-khmer">
+          <img src="FOTO/khmer.png" alt="Khmer">
+          <div class="script-info">
+            <h3 id="s-khmer">Khmer</h3>
+            <div class="small">Khmer (Kamboja)</div>
+            <div style="margin-top:8px">Aksara Khmer berasal dari Brahmi, digunakan di Kamboja termasuk tulisan prasasti di Nusantara pengaruh Hindu-Buddha.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="khmer" onclick="openScriptDetail('khmer')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-thai">
+          <img src="FOTO/thai.jpg" alt="Thai">
+          <div class="script-info">
+            <h3 id="s-thai">Thai</h3>
+            <div class="small">Thai (Siam)</div>
+            <div style="margin-top:8px">Aksara Thai dari rumpun Brahmi-Pallava, dipakai di wilayah Thailand.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="thai" onclick="openScriptDetail('thai')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-burma">
+          <img src="FOTO/burrmese.png" alt="Burmese">
+          <div class="script-info">
+            <h3 id="s-burma">Burmese</h3>
+            <div class="small">Burmese (Myanmar)</div>
+            <div style="margin-top:8px">Aksara Burma untuk bahasa Myanmar; pengaruh Brahmi.</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="burma" onclick="openScriptDetail('burma')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-jawi">
+          <img src="FOTO/arab.jpg" alt="Jawi (Arab-Melayu)">
+          <div class="script-info">
+            <h3 id="s-jawi">Jawi (Arab-Melayu)</h3>
+            <div class="small">Jawi</div>
+            <div style="margin-top:8px">Aksara Arab yang disesuaikan untuk bahasa Melayu (termasuk Aceh, Melayu klasik).</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="jawi" onclick="openScriptDetail('jawi')">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="script-card" aria-labelledby="s-baybayin">
+          <img src="FOTO/baybayin.png" alt="Baybayin (Filipina)">
+          <div class="script-info">
+            <h3 id="s-baybayin">Baybayin (Filipina)</h3>
+            <div class="small">Baybayin</div>
+            <div style="margin-top:8px">Sistem tulisan pra-kolonial Filipina (Tagalog dan ragam lokal).</div>
+            <div class="script-actions">
+              <button class="btn primary" data-id="baybayin" onclick="openScriptDetail('baybayin')">Lihat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scriptDetail" class="modal" aria-hidden="true">
+        <div class="modal-inner">
+          <button class="modal-close" id="closeScriptDetail">✕</button>
+          <div class="detail-left">
+            <img id="detailImg" src="" alt="">
+            <div id="detailSample" class="detail-sample"></div>
+          </div>
+          <div class="detail-right">
+            <h3 id="detailName"></h3>
+            <div class="muted small" id="detailShort"></div>
+            <p id="detailDesc"></p>
+            <h4>Sejarah Singkat</h4>
+            <p id="detailHistory"></p>
+            <h4>Contoh Kalimat</h4>
+            <div class="quote" id="detailSentence"></div>
+            <div style="margin-top:14px">
+              <button class="btn primary" id="openToTranslate">Buka Alat Translasi</button>
+              <button class="btn" id="closeDetailBtn">Tutup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="translator" class="panel">
+      <h2>Alat Translasi & OCR (Advanced)</h2>
+      <p class="sub">Translasi teks & gambar. Sistem ini siap dihubungkan ke OCR/ML yang lebih kuat (server-side) bila dibutuhkan.</p>
+
+      <div class="tool-row">
+        <div class="tool">
+          <h3>Translasi Teks</h3>
+          <label>Pilih Aksara</label>
+          <select id="txScript">
+            </select>
+          <label>Input (aksara / latin)</label>
+          <textarea id="inputText" rows="5" placeholder="Masukkan teks aksara atau latin..."></textarea>
+
+          <div class="row">
+            <button class="btn primary" id="btnTranslateText">Translasi (Simulasi)</button>
+            <button class="btn" id="btnTranslateServer">Integrasi Model Nyata</button>
+          </div>
+
+          <label>Hasil</label>
+          <textarea id="outputText" rows="4" readonly placeholder="Hasil translasi akan muncul di sini..."></textarea>
+          <div class="muted small">Petunjuk: Untuk akurasi tinggi, integrasikan model transliterasi & MT server-side.</div>
+        </div>
+
+        <div class="tool">
+          <h3>Translasi Dari Gambar (OCR)</h3>
+          <label>Pilih Aksara Target</label>
+          <select id="imgScript">
+            </select>
+
+          <label>Unggah Gambar Prasasti / Foto</label>
+          <input id="imageInput" type="file" accept="image/*" />
+
+          <div class="row">
+            <button class="btn primary" id="btnOCR">Jalankan OCR (Browser)</button>
+            <button class="btn" id="btnOCRServer">OCR & Model Server-side</button>
+          </div>
+
+          <label>Hasil OCR (teks asli)</label>
+          <textarea id="ocrResult" rows="4" readonly placeholder="Hasil OCR akan muncul di sini..."></textarea>
+
+          <label>Hasil Translasi</label>
+          <textarea id="ocrTranslate" rows="4" readonly placeholder="Hasil translasi setelah OCR..."></textarea>
+
+          <div class="muted small">Catatan: Tesseract.js bekerja baik untuk Latin; aksara Nusantara memerlukan training/engine khusus untuk hasil akurat.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prasasti" class="panel">
+      <h2>Arsip Prasasti & Inskripsi</h2>
+      <p class="sub">Kumpulan prasasti/inskripsi penting di Nusantara yang memakai berbagai aksara.</p>
+
+      <div class="search-row">
+        <input id="searchPrasasti" type="text" placeholder="Cari prasasti berdasarkan nama, aksara, atau lokasi..." />
+        <button class="btn" id="btnSearchPrasasti">Cari</button>
+      </div>
+
+      <div id="prasastiList" class="prasasti-grid">
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Canggal</h4>
+            <div class="small muted">Kawi/Jawa Kuno • Gunung Wukir (Magelang) • 732 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('canggal')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti canggar.jpg" alt="Prasasti Canggal">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Talang Tuo</h4>
+            <div class="small muted">Pallava/Old Malay • Palembang • 683 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('talang')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti talang tuo.jpg" alt="Prasasti Talang Tuo">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Luwu</h4>
+            <div class="small muted">Lontara • Luwu, Sulawesi Selatan • Abad pertengahan</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('luwu')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/luwu.jpg" alt="Prasasti Luwu">
+          </div>
+        </div>
+        <div class="prasasti-card" aria-labelledby="s-tugu">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Tugu</h4>
+            <div class="small muted">Pallava / Kawi • Bekasi • 5–6 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('tugu')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti tugu.jpeg" alt="Prasasti Tugu">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Kedukan Bukit</h4>
+            <div class="small muted">Brahmi/Old Malay • Palembang • 683 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('kedukan')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti kedukan bukit.jpeg" alt="Prasasti Kedukan Bukit">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Kota Kapur</h4>
+            <div class="small muted">Pallava • Bangka • 7–8 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('kotakapur')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti kota kapur.jpeg" alt="Prasasti Kota Kapur">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Blanjong</h4>
+            <div class="small muted">Kawi/Bali • Sanur, Bali • 914 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('blanjong')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti blanjong.jpeg" alt="Prasasti Blanjong">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Kedah / Kepala</h4>
+            <div class="small muted">Arabic / Jawi (beberapa) • Kedah (Melayu), Sumatra utara • abad pertengahan</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('kedah')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti kedah.jpeg" alt="Prasasti Kedah / Kepala">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Hasundutan </h4>
+            <div class="small muted">Batak • Sumatra Utara • tradisional</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('batak')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti hasundutan.jpeg" alt="Prasasti Hasundutan">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Sojomerto</h4>
+            <div class="small muted">Kawi • Jawa Tengah • 850 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('sojomerto')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti joyomerto.jpeg" alt="Prasasti Sojomerto">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Mantyasih</h4>
+            <div class="small muted">Kawi • Jawa Timur • 907 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('mantyasih')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti mantyasih.jpeg" alt="Prasasti Mantyasih">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Karangtengah</h4>
+            <div class="small muted">Kawi • Jawa Tengah • 824 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('karangtengah')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti karangtengah.jpeg" alt="Prasasti Karangtengah">
+          </div>
+        </div>
+        <div class="prasasti-card" role="article">
+          <div style="flex:1">
+            <h4 style="margin:0;color:var(--brown-1)">Prasasti Sukabumi</h4>
+            <div class="small muted">Sunda • Jawa Barat • 1357 M</div>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="openPrasastiDetail('sukabumi')">Detail</button>
+            </div>
+          </div>
+          <div style="flex:0 0 200px">
+            <img src="FOTO/prasasti sukabumi.jpeg" alt="Prasasti Sukabumi">
+          </div>
+        </div>
+      </div>
+      <div id="prasastiDetail" class="modal" aria-hidden="true">
+        <div class="modal-inner monos">
+          <button class="modal-close" id="closePrasastiDetail">✕</button>
+          <div class="prasasti-left">
+            <img id="prImg" src="" alt="Foto Prasasti" />
+          </div>
+          <div class="prasasti-right">
+            <h3 id="prName"></h3>
+            <div class="muted" id="prMeta"></div>
+
+            <h4>Teks Asli</h4>
+            <pre id="prOriginal" class="monos"></pre>
+
+            <h4>Transliterasi</h4>
+            <pre id="prTranslit" class="monos"></pre>
+
+            <h4>Terjemahan</h4>
+            <div id="prTranslation"></div>
+
+            <div style="margin-top:12px;">
+              <button class="btn" id="prBack">Tutup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="panel center muted small">
+      © Ragam Aksara Nusantara — Template edukasi. Untuk hasil OCR / translasi akurat, integrasikan model OCR khusus & pipeline transliterasi.
+    </footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

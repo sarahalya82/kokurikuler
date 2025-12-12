@@ -1,0 +1,119 @@
+/* ========= THEME: COKLAT NUSANTARA (JADUL) ========= */
+  :root{
+    --bg:#efe6dd;
+    --panel:#fbf6f2;
+    --brown-1:#5c3b2e;
+    --brown-2:#a56f4a;
+    --muted:#6b5b4a;
+    --accent:#b77a52;
+    --card:#fff8f2;
+    --radius:12px;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--muted);
+  }
+
+  body{
+    margin:0;
+    background: url('FOTO/prambanan.jpg') center center / cover no-repeat fixed;
+    background-color: var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  .overlay{ background: rgba(255,248,239,0.7); min-height:100vh; padding-top: 120px; }
+
+  /* Header */
+  header.site{ padding:18px 22px; display:flex; gap:14px; align-items:center; border-bottom:1px solid rgba(0,0,0,0.06); background:linear-gradient(90deg, rgba(92,59,46,0.04), rgba(165,111,85,0.02)); }
+  .logo{ width:64px; height:64px; border-radius:10px; background:var(--brown-1); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,0.12); font-size:22px; }
+  .brand h1{ margin:0; color:var(--brown-1); font-size:18px }
+  .brand p{ margin:4px 0 0; font-size:13px; color:var(--muted) }
+
+  nav.topnav{ display:flex; justify-content:space-between; align-items:center; padding:10px 18px; position:fixed; top:0; left:0; right:0; z-index:50; background: rgba(255,248,239,0.9); }
+  .nav-header{ display:flex; gap:14px; align-items:center; }
+  .nav-header .logo{ width:48px; height:48px; border-radius:8px; background:var(--brown-1); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 4px 12px rgba(0,0,0,0.12); font-size:18px; }
+  .nav-header .brand h1{ margin:0; color:var(--brown-1); font-size:16px }
+  .nav-header .brand p{ margin:2px 0 0; font-size:12px; color:var(--muted) }
+  .nav-links{ display:flex; gap:10px; }
+  .nav-links a{ text-decoration:none; color:var(--brown-1); padding:8px 12px; border-radius:8px; font-weight:600 }
+  .nav-links a:hover{ background:rgba(183,122,82,0.08) }
+
+  .container{ max-width:1200px; margin:20px auto; padding:0 16px 60px; }
+
+  /* Center Title - Gaya yang Diperbarui */
+  .center-title{ text-align:center; margin:40px 0; padding:30px 20px; background: rgba(255,248,239,0.95); border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,0.25); border:3px solid var(--accent); }
+  
+  /* Peningkatan Gaya Judul */
+  .center-title h1{ 
+    margin:0; 
+    font-size: 4.5vw; /* Ukuran responsif */
+    font-weight: 900; 
+    letter-spacing: 0.25em; /* Jarak antar huruf yang lebar */
+    text-transform: uppercase;
+    
+    /* Efek Gradien Teks & Shadow */
+    background: linear-gradient(90deg, var(--brown-1) 0%, var(--brown-2) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 
+      2px 2px 4px rgba(0,0,0,0.2), /* Shadow utama */
+      0 0 10px rgba(183,122,82,0.3); /* Glow lembut */
+  }
+
+  @media (max-width: 600px) {
+    .center-title h1 {
+        font-size: 8vw;
+        letter-spacing: 0.15em;
+    }
+    .center-title {
+        padding: 20px 15px;
+        margin: 20px 0;
+    }
+  }
+
+  .panel{ background:var(--panel); padding:18px; border-radius:var(--radius); box-shadow:0 12px 36px rgba(0,0,0,0.08); margin-bottom:20px; border-left:6px solid rgba(183,122,82,0.12); }
+  .panel h2{ margin:0 0 8px; color:var(--brown-1); font-size:18px }
+  .panel p.sub{ margin:0 0 12px; font-size:13px; color:var(--muted) }
+
+  /* script grid */
+  #scripts{ margin-top: 50px; }
+  .script-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-top:8px; }
+  .script-card{ display:flex; gap:12px; background:var(--card); padding:12px; border-radius:10px; align-items:flex-start; border:1px solid rgba(0,0,0,0.04); }
+  .script-card img{ width:92px; height:92px; object-fit:cover; border-radius:8px; border:1px solid rgba(0,0,0,0.03); }
+  .script-info h3{ margin:0; color:var(--brown-1); font-size:16px; }
+  .script-info .small{ font-size:13px; color:var(--muted); margin-top:6px; }
+  .script-actions{ margin-top:10px; display:flex; gap:8px; }
+
+  .btn{ background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 12px; border-radius:8px; cursor:pointer; font-family:inherit; color:var(--brown-1); }
+  .btn.primary{ background:var(--brown-1); color:white; border-color:transparent; box-shadow:0 6px 16px rgba(92,59,46,0.12); }
+
+  /* tools */
+  .tool-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .tool{ background:#fffaf5; padding:12px; border-radius:10px; border:1px solid rgba(0,0,0,0.03); }
+  label{ display:block; font-size:13px; margin-top:8px; color:var(--muted); }
+  textarea, select, input[type="text"], input[type="file"]{ width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); font-family:inherit; font-size:14px; color:var(--muted); background:transparent; }
+
+  /* prasasti */
+  .search-row{ display:flex; gap:8px; margin-bottom:12px; }
+  .prasasti-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:12px; }
+  .prasasti-card{ background:#fffaf4; border-radius:10px; padding:12px; display:flex; gap:12px; border:1px solid rgba(0,0,0,0.04); }
+  .prasasti-card img{ width:180px; height:120px; object-fit:cover; border-radius:6px; }
+
+  /* modal */
+  .modal{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.45); padding:20px; z-index:60; }
+  .modal.show{ display:flex; }
+  .modal-inner{ background: #fffef9; border-radius:10px; padding:14px; display:flex; gap:14px; max-width:1000px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,0.25); }
+  .modal-close{ position:absolute; right:28px; top:28px; background:transparent; border:none; font-size:20px; cursor:pointer; color:var(--muted); }
+  .detail-left img, .prasasti-left img{ width:100%; max-width:360px; height:auto; border-radius:8px; object-fit:cover; }
+  .detail-right{ flex:1; }
+  .detail-sample{ margin-top:12px; padding:10px; background:#fff7ee; border-radius:8px; font-size:22px; color:var(--brown-1); }
+  .monos{ background:#f7f3ee; padding:10px; border-radius:8px; overflow:auto; }
+
+  /* utilities */
+  .muted{ color:var(--muted); }
+  .small{ font-size:13px; }
+  .center{ text-align:center; }
+
+  @media (max-width:900px){
+    .tool-row{ grid-template-columns:1fr; }
+    .script-grid{ grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+    .modal-inner{ flex-direction:column; }
+    .prasasti-left{ flex:0 0 auto; }
+  }

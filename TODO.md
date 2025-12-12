@@ -1,0 +1,3 @@
+- [x] Hardcode the script cards in index.html to include images statically, replacing the JavaScript-rendered grid.
+- [x] Verify the changes by checking the updated index.html.
+- [x] Fix the glitch where images appear and disappear continuously by commenting out renderScripts() in script.js.
